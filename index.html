@@ -67,6 +67,14 @@
   .section-title{ font-weight:800; font-size:16px; margin:18px 0 10px; }
   .link-btn{ background:none; border:none; color:var(--dark); font-weight:700; font-size:13px; }
 
+  .day-tabs{ display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:14px; -ms-overflow-style:none; scrollbar-width:none; }
+  .day-tabs::-webkit-scrollbar{ display:none; }
+  .day-tab{ flex-shrink:0; background:var(--card); border:none; border-radius:999px; padding:8px 14px; font-size:12px; font-weight:700; color:var(--text-secondary); box-shadow:var(--shadow); }
+  .day-tab.active{ background:var(--base); color:#fff; }
+  .meal-block{ background:var(--card); border-radius:16px; padding:13px 14px; margin-bottom:8px; box-shadow:var(--shadow); }
+  .meal-block.now{ border:1.5px solid var(--base); }
+  .food-item{ font-size:13px; color:var(--text); margin:3px 0 0 2px; }
+
   #tabbar{ position:fixed; bottom:0; left:0; right:0; z-index:20; max-width:480px; margin:0 auto;
     display:flex; background:rgba(255,255,255,0.92); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
     border-top:0.5px solid rgba(31,77,43,0.1); padding:8px 0 calc(6px + env(safe-area-inset-bottom)); }
@@ -103,27 +111,70 @@ var CATS = [
   {name:"Shopping", color:"#d3ecc8"},
   {name:"Svago", color:"#3d6b3f"}
 ];
-var SEED_MONTHS_AGO = [
-  {monthsAgo:5, data:{Casa:600, Ristorante:150, Trasporti:130, Carburante:110, Shopping:90, Svago:80}},
-  {monthsAgo:4, data:{Casa:610, Ristorante:170, Trasporti:140, Carburante:115, Shopping:95, Svago:120}},
-  {monthsAgo:3, data:{Casa:620, Ristorante:180, Trasporti:135, Carburante:120, Shopping:110, Svago:140}},
-  {monthsAgo:2, data:{Casa:630, Ristorante:190, Trasporti:145, Carburante:118, Shopping:105, Svago:160}},
-  {monthsAgo:1, data:{Casa:635, Ristorante:200, Trasporti:150, Carburante:122, Shopping:98, Svago:170}},
-  {monthsAgo:0, data:{Casa:640, Ristorante:205, Trasporti:150, Carburante:125, Shopping:100, Svago:190}}
+
+// ---------- PIANO ALIMENTARE REALE (da SCHEMA_ANGELO_OLIVOS_31-3) ----------
+// Nota: lo spuntino di met\u00e0 mattina di Sabato/Domenica non era determinabile con certezza
+// dall'estrazione del PDF ed \u00e8 stato omesso: verifica e aggiungilo se manca qualcosa.
+var WEEK_PLAN = [
+  { key:"lun", label:"Lunedì", meals:[
+    {name:"Colazione", time:"", hour:7, items:["200ml latte parzialmente scremato","30g avena"]},
+    {name:"Spuntino", time:"", hour:10, items:["50g pane","60g prosciutto cotto/crudo"]},
+    {name:"Pranzo", time:"", hour:13, items:["80g pasta","140g legumi in scatola","200g verdura","1 cucchiaio olio EVO"]},
+    {name:"Spuntino", time:"17:30", hour:17.5, items:["20g gallette","1 frutto"]},
+    {name:"Spuntino", time:"20:30", hour:20.5, items:["150ml yogurt greco 0% grassi","1 frutto"]},
+    {name:"Cena", time:"22:00", hour:22, items:["40g riso","250g pesce azzurro","200g verdura","1 cucchiaio olio EVO","1 bibita zero"]}
+  ]},
+  { key:"mar", label:"Martedì", meals:[
+    {name:"Colazione", time:"", hour:7, items:["100g albume","30g farina d'avena","200ml latte parzialmente scremato"]},
+    {name:"Spuntino", time:"", hour:10, items:["50g pane","25g marmellata"]},
+    {name:"Pranzo", time:"", hour:13, items:["80g riso","50g tonno in scatola sgocciolato","200g verdura","1 cucchiaio olio EVO"]},
+    {name:"Spuntino", time:"17:30", hour:17.5, items:["20g gallette","1 frutto"]},
+    {name:"Spuntino", time:"20:30", hour:20.5, items:["150ml yogurt greco 0% grassi","1 frutto"]},
+    {name:"Cena", time:"22:00", hour:22, items:["200g patate","200g carne rossa","200g verdura","1 cucchiaio olio EVO"]}
+  ]},
+  { key:"mer", label:"Mercoledì", meals:[
+    {name:"Colazione", time:"", hour:7, items:["200ml latte parzialmente scremato","30g avena"]},
+    {name:"Spuntino", time:"", hour:10, items:["50g pane","60g prosciutto cotto/crudo"]},
+    {name:"Pranzo", time:"", hour:13, items:["80g pasta","140g legumi in scatola","200g verdura","1 cucchiaio olio EVO"]},
+    {name:"Spuntino", time:"17:30", hour:17.5, items:["20g gallette","1 frutto"]},
+    {name:"Spuntino", time:"post allenamento", hour:20, items:["150ml yogurt greco 0% grassi","1 frutto"]},
+    {name:"Cena", time:"22:00", hour:22, items:["40g riso","200g carne bianca","200g verdura","1 cucchiaio olio EVO"]}
+  ]},
+  { key:"gio", label:"Giovedì", meals:[
+    {name:"Colazione", time:"", hour:7, items:["100g albume","30g farina d'avena","200ml latte parzialmente scremato"]},
+    {name:"Spuntino", time:"", hour:10, items:["50g pane","25g marmellata"]},
+    {name:"Pranzo", time:"", hour:13, items:["80g riso","100g ricotta","200g verdura","1 cucchiaio olio EVO"]},
+    {name:"Spuntino", time:"17:30", hour:17.5, items:["20g gallette","1 frutto"]},
+    {name:"Spuntino", time:"20:30", hour:20.5, items:["150ml yogurt greco 0% grassi","1 frutto"]},
+    {name:"Cena", time:"22:00", hour:22, items:["200g patate","200g carne bianca","200g verdura","1 cucchiaio olio EVO"]}
+  ]},
+  { key:"ven", label:"Venerdì", meals:[
+    {name:"Colazione", time:"", hour:7, items:["200ml latte parzialmente scremato","30g avena"]},
+    {name:"Spuntino", time:"", hour:10, items:["50g pane","60g prosciutto cotto/crudo"]},
+    {name:"Pranzo", time:"", hour:13, items:["80g pasta","140g legumi in scatola","200g verdura","1 cucchiaio olio EVO"]},
+    {name:"Spuntino", time:"17:30", hour:17.5, items:["20g gallette","1 frutto"]},
+    {name:"Spuntino", time:"20:30", hour:20.5, items:["150ml yogurt greco 0% grassi","1 frutto"]},
+    {name:"Cena", time:"22:00", hour:22, items:["40g riso","250g pesce azzurro","200g verdura","1 cucchiaio olio EVO"]}
+  ]},
+  { key:"sab", label:"Sabato", meals:[
+    {name:"Colazione", time:"", hour:7, items:["100g albume","30g farina d'avena","200ml latte parzialmente scremato"]},
+    {name:"Spuntino", time:"16:00", hour:16, items:["50g pane","60g bresaola"]},
+    {name:"Pranzo", time:"", hour:13, items:["80g riso","40g grana","200g verdura","1 cucchiaio olio EVO"]},
+    {name:"Cena", time:"20:00", hour:20, items:["200g patate","150g salmone o pesce spada","200g verdura","1 cucchiaio olio EVO"]}
+  ]},
+  { key:"dom", label:"Domenica", meals:[
+    {name:"Colazione", time:"", hour:7, items:["100g albume","30g farina d'avena","200ml latte parzialmente scremato"]},
+    {name:"Spuntino", time:"16:00", hour:16, items:["50g pane","60g bresaola"]},
+    {name:"Pranzo", time:"", hour:13, items:["200g patate","200g carne bianca","200g verdura","1 cucchiaio olio EVO"]},
+    {name:"Cena", time:"20:00", hour:20, items:["Pizza margherita o verdure"]}
+  ]}
 ];
-var DEFAULT_IMPEGNI = [
-  {id:"dottore", name:"Dottore", note:"Visita di controllo, ore 17:30", done:false},
-  {id:"palestra", name:"Palestra", note:"Allenamento gambe, ore 19:00", done:false},
-  {id:"lavoro", name:"Lavoro extra", note:"Consegna progetto freelance", done:false}
-];
-var MEALS = [
-  {id:"colazione", name:"Colazione", start:6, end:10, food:"Yogurt, frutta fresca e cereali integrali"},
-  {id:"pranzo", name:"Pranzo", start:12, end:15, food:"Pasta integrale con verdure di stagione"},
-  {id:"merenda", name:"Merenda", start:16, end:18, food:"Frutta secca e uno yogurt magro"},
-  {id:"cena", name:"Cena", start:19, end:22, food:"Pesce alla griglia con verdure"}
+var DIET_NOTES = [
+  "250g pesce azzurro = 200g carne bianca = 150g patata dolce",
+  "150g salmone = 150g macinato di manzo = 250g persico + verdura"
 ];
 
-var state = { tab:"home", monthOffset:0, impegni:[], expenses:[], mealsDone:[] };
+var state = { tab:"home", monthOffset:0, dietaDay:null, impegni:[], expenses:[], mealsDone:[] };
 
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function todayISO(){ return new Date().toISOString().slice(0,10); }
@@ -131,38 +182,29 @@ function euro(n){ return "€" + Math.round(n).toLocaleString("it-IT"); }
 function escapeHtml(s){ return (s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function getJSON(key, fallback){ try{ var r=localStorage.getItem(key); return r?JSON.parse(r):fallback; }catch(e){ return fallback; } }
 function setJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+function todayDayIndex(){ return (new Date().getDay()+6)%7; } // 0=lun ... 6=dom
 
 function monthKey(offset){ var d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+offset); return d; }
 function isSameMonth(iso, ref){ var d=new Date(iso+"T00:00:00"); return d.getFullYear()===ref.getFullYear() && d.getMonth()===ref.getMonth(); }
 function fmtMonthLabel(d){ var s=d.toLocaleDateString("it-IT",{month:"long",year:"numeric"}); return s.charAt(0).toUpperCase()+s.slice(1); }
 
-// ---------- LOAD / SEED ----------
+// ---------- LOAD (nessun dato di esempio) ----------
 function loadAll(){
-  state.impegni = getJSON("vita_impegni_v2", null) || DEFAULT_IMPEGNI.map(function(i){ return Object.assign({},i); });
+  state.impegni = getJSON("vita_impegni_v3", []);
+  state.expenses = getJSON("vita_expenses_v3", []);
   state.mealsDone = getJSON("vita_meals_done", []);
-  var expenses = getJSON("vita_expenses_v2", null);
-  if(expenses===null){
-    expenses = [];
-    SEED_MONTHS_AGO.forEach(function(m){
-      var d = new Date(); d.setDate(1); d.setMonth(d.getMonth()-m.monthsAgo);
-      var iso = d.toISOString().slice(0,10);
-      Object.keys(m.data).forEach(function(cat){
-        expenses.push({ id: uid(), date: iso, category: cat, amount: m.data[cat], note: "" });
-      });
-    });
-    setJSON("vita_expenses_v2", expenses);
-  }
-  state.expenses = expenses;
+  state.dietaDay = todayDayIndex();
 }
-function saveImpegni(){ setJSON("vita_impegni_v2", state.impegni); }
-function saveExpenses(){ setJSON("vita_expenses_v2", state.expenses); }
+function saveImpegni(){ setJSON("vita_impegni_v3", state.impegni); }
+function saveExpenses(){ setJSON("vita_expenses_v3", state.expenses); }
 function saveMealsDone(){ setJSON("vita_meals_done", state.mealsDone); }
 
-function currentMeal(){
-  var h = new Date().getHours();
-  for(var i=0;i<MEALS.length;i++){ if(h>=MEALS[i].start && h<MEALS[i].end) return MEALS[i]; }
-  for(var i=0;i<MEALS.length;i++){ if(h<MEALS[i].start) return MEALS[i]; }
-  return MEALS[MEALS.length-1];
+function currentMealForDay(dayIndex){
+  var day = WEEK_PLAN[dayIndex];
+  var h = new Date().getHours() + new Date().getMinutes()/60;
+  var chosen = day.meals[0];
+  day.meals.forEach(function(m){ if(m.hour <= h) chosen = m; });
+  return chosen;
 }
 
 // ---------- CLOCK ----------
@@ -223,8 +265,9 @@ function renderHome(){
   var total = totalForMonth(state.monthOffset);
   var top3 = topCategories(state.monthOffset, 3);
   var doneCount = state.impegni.filter(function(i){return i.done;}).length;
-  var meal = currentMeal();
-  var mealDoneToday = state.mealsDone.indexOf(todayISO()+"-"+meal.id) !== -1;
+  var todayIdx = todayDayIndex();
+  var meal = currentMealForDay(todayIdx);
+  var mealDoneToday = state.mealsDone.indexOf(todayISO()+"-"+WEEK_PLAN[todayIdx].key+"-"+meal.name+meal.time) !== -1;
 
   var html = '<div class="hero-card">'+
     '<div class="row" style="margin-bottom:10px;"><span style="font-weight:700;font-size:14px;">Spese del mese</span>'+
@@ -254,7 +297,7 @@ function renderHome(){
     state.impegni.forEach(function(i){
       html += '<div class="list-item row">'+
         '<div><p style="font-size:14px;font-weight:700;margin:0;'+(i.done?"text-decoration:line-through;color:var(--text-secondary);":"")+'">'+escapeHtml(i.name)+'</p>'+
-        '<p style="font-size:12px;color:var(--text-secondary);margin:2px 0 0;">'+escapeHtml(i.note)+'</p></div>'+
+        '<p style="font-size:12px;color:var(--text-secondary);margin:2px 0 0;">'+escapeHtml(i.note||"")+(i.cost?' · '+euro(i.cost):'')+'</p></div>'+
         '<button class="checkbox'+(i.done?' done':'')+'" onclick="app.toggleImpegno(\''+i.id+'\')">'+(i.done?'<i class="ti ti-check" style="font-size:14px;"></i>':'')+'</button>'+
         '</div>';
     });
@@ -263,9 +306,8 @@ function renderHome(){
   html += '<div class="section-title">Cosa mangi?</div>'+
     '<div class="card" style="display:flex;align-items:center;gap:12px;">'+
     '<div class="ic" style="width:44px;height:44px;background:var(--tint);color:var(--dark);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="ti ti-tools-kitchen-2"></i></div>'+
-    '<div style="flex:1;"><span class="pill" style="background:var(--tint);color:var(--dark);">'+meal.name+'</span>'+
-    '<p style="font-size:13px;margin:6px 0 0;color:var(--text-secondary);">'+meal.food+'</p></div>'+
-    '<button class="checkbox'+(mealDoneToday?' done':'')+'" onclick="app.toggleMealDone(\''+meal.id+'\')">'+(mealDoneToday?'<i class="ti ti-check" style="font-size:14px;"></i>':'')+'</button>'+
+    '<div style="flex:1;"><span class="pill" style="background:var(--tint);color:var(--dark);">'+meal.name+(meal.time?' '+meal.time:'')+'</span>'+
+    '<p style="font-size:13px;margin:6px 0 0;color:var(--text-secondary);">'+meal.items.join(", ")+'</p></div>'+
     '</div>';
 
   document.getElementById("view").innerHTML = html;
@@ -283,12 +325,6 @@ function toggleImpegno(id){
   if(!i) return;
   i.done = !i.done;
   saveImpegni(); renderView();
-}
-function toggleMealDone(mealId){
-  var key = todayISO()+"-"+mealId;
-  var idx = state.mealsDone.indexOf(key);
-  if(idx===-1) state.mealsDone.push(key); else state.mealsDone.splice(idx,1);
-  saveMealsDone(); renderView();
 }
 
 // ---------- SPESE DETAIL ----------
@@ -377,10 +413,12 @@ function renderImpegniDetail(){
   if(state.impegni.length===0){
     html += '<div class="empty-state"><i class="ti ti-checkbox" style="font-size:36px;display:block;margin-bottom:8px;"></i>Nessun impegno. Aggiungine uno.</div>';
   } else {
-    state.impegni.forEach(function(i){
+    state.impegni.slice().sort(function(a,b){ return (a.date||"9999").localeCompare(b.date||"9999"); }).forEach(function(i){
       html += '<div class="list-item row">'+
         '<div><p style="font-size:15px;font-weight:700;margin:0;'+(i.done?"text-decoration:line-through;color:var(--text-secondary);":"")+'">'+escapeHtml(i.name)+'</p>'+
-        '<p style="font-size:13px;color:var(--text-secondary);margin:3px 0 0;">'+escapeHtml(i.note)+'</p></div>'+
+        '<p style="font-size:13px;color:var(--text-secondary);margin:3px 0 0;">'+
+        (i.date ? new Date(i.date+"T00:00:00").toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"})+(i.note?' · ':'') : '')+
+        escapeHtml(i.note||"")+(i.cost?' · '+euro(i.cost):'')+'</p></div>'+
         '<div class="row" style="gap:8px;">'+
         '<button class="checkbox'+(i.done?' done':'')+'" onclick="app.toggleImpegno(\''+i.id+'\')">'+(i.done?'<i class="ti ti-check" style="font-size:14px;"></i>':'')+'</button>'+
         '<button class="btn-icon" onclick="app.deleteImpegno(\''+i.id+'\')"><i class="ti ti-trash"></i></button>'+
@@ -391,41 +429,82 @@ function renderImpegniDetail(){
   document.getElementById("view").innerHTML = html;
 }
 function openImpegnoForm(){
+  var opts = CATS.map(function(c){ return '<option value="'+c.name+'">'+c.name+'</option>'; }).join('');
   openSheet("Nuovo impegno", [
     '<label class="field-label">Titolo</label><input id="f-name" placeholder="Es. Dentista">',
-    '<label class="field-label">Nota (opzionale)</label><input id="f-note" placeholder="Es. ore 17:30">'
+    '<label class="field-label">Data (opzionale)</label><input id="f-date" type="date">',
+    '<label class="field-label">Nota (opzionale)</label><input id="f-note" placeholder="Es. ore 17:30">',
+    '<label class="field-label">Costo (opzionale)</label><input id="f-cost" type="number" step="0.01" placeholder="0.00">',
+    '<label class="field-label">Categoria spesa (se c\'è un costo)</label><select id="f-cat">'+opts+'</select>'
   ], "app.saveImpegno()");
 }
 function saveImpegno(){
   var name = document.getElementById("f-name").value.trim();
   if(!name){ alert("Inserisci un titolo."); return; }
-  state.impegni.push({ id: uid(), name: name, note: document.getElementById("f-note").value.trim(), done:false });
+  var cost = parseFloat(document.getElementById("f-cost").value) || 0;
+  var date = document.getElementById("f-date").value;
+  var impegno = { id: uid(), name: name, date: date, note: document.getElementById("f-note").value.trim(), done:false, cost: cost };
+  if(cost>0){
+    var expId = uid();
+    state.expenses.push({ id: expId, date: date || todayISO(), category: document.getElementById("f-cat").value, amount: cost, note: name });
+    impegno.linkedExpenseId = expId;
+    saveExpenses();
+  }
+  state.impegni.push(impegno);
   saveImpegni();
   closeSheet(); renderView();
 }
 function deleteImpegno(id){
-  state.impegni = state.impegni.filter(function(i){ return i.id!==id; });
+  var i = state.impegni.find(function(x){ return x.id===id; });
+  if(i && i.linkedExpenseId){
+    state.expenses = state.expenses.filter(function(e){ return e.id!==i.linkedExpenseId; });
+    saveExpenses();
+  }
+  state.impegni = state.impegni.filter(function(x){ return x.id!==id; });
   saveImpegni(); renderView();
 }
 
 // ---------- DIETA DETAIL ----------
 function renderDietaDetail(){
-  var cur = currentMeal();
-  var html = '<div class="hero-card"><p style="font-weight:800;font-size:17px;margin:0 0 4px;">Il pasto giusto al momento giusto</p>'+
-    '<p style="font-size:13px;margin:0;opacity:0.9;">In base all\'orario, ecco cosa ti consigliamo.</p></div>';
-  MEALS.forEach(function(m){
-    var isNow = m.id===cur.id;
-    var done = state.mealsDone.indexOf(todayISO()+"-"+m.id) !== -1;
-    html += '<div class="list-item row" style="'+(isNow?"border:1.5px solid var(--base);":"")+'">'+
-      '<div class="row" style="gap:10px;"><div class="ic" style="width:38px;height:38px;background:var(--tint);color:var(--dark);border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="ti ti-tools-kitchen-2"></i></div>'+
-      '<div><p style="font-size:14px;font-weight:700;margin:0;'+(done?"text-decoration:line-through;color:var(--text-secondary);":"")+'">'+m.name+' <span class="muted" style="font-weight:400;font-size:12px;">'+m.start+'-'+m.end+'</span></p>'+
-      '<p style="font-size:12px;color:var(--text-secondary);margin:2px 0 0;">'+m.food+'</p></div></div>'+
+  var todayIdx = todayDayIndex();
+  var dayIdx = state.dietaDay===null ? todayIdx : state.dietaDay;
+  var day = WEEK_PLAN[dayIdx];
+  var isToday = dayIdx===todayIdx;
+  var curMeal = isToday ? currentMealForDay(todayIdx) : null;
+
+  var html = '<div class="hero-card"><p style="font-weight:800;font-size:17px;margin:0 0 4px;">Il piano di oggi</p>'+
+    '<p style="font-size:13px;margin:0;opacity:0.9;">Il tuo schema alimentare, giorno per giorno.</p></div>';
+
+  html += '<div class="day-tabs">'+WEEK_PLAN.map(function(d,i){
+    return '<button class="day-tab'+(i===dayIdx?' active':'')+'" onclick="app.setDietaDay('+i+')">'+d.label.slice(0,3)+(i===todayIdx?' •':'')+'</button>';
+  }).join('')+'</div>';
+
+  day.meals.forEach(function(m){
+    var isNow = isToday && curMeal && curMeal.name===m.name && curMeal.time===m.time;
+    var doneKey = todayISO()+"-"+day.key+"-"+m.name+m.time;
+    var done = state.mealsDone.indexOf(doneKey) !== -1;
+    html += '<div class="meal-block'+(isNow?' now':'')+'">'+
+      '<div class="row">'+
+      '<span style="font-weight:700;font-size:14px;">'+m.name+(m.time?' <span class="muted" style="font-weight:400;font-size:12px;">'+m.time+'</span>':'')+'</span>'+
       '<div class="row" style="gap:8px;">'+
       (isNow ? '<span class="pill" style="background:var(--base);color:#fff;">ORA</span>' : '')+
-      '<button class="checkbox'+(done?' done':'')+'" onclick="app.toggleMealDone(\''+m.id+'\')">'+(done?'<i class="ti ti-check" style="font-size:14px;"></i>':'')+'</button>'+
-      '</div></div>';
+      (isToday ? '<button class="checkbox'+(done?' done':'')+'" onclick="app.toggleMealDone(\''+day.key+'\',\''+m.name+m.time+'\')">'+(done?'<i class="ti ti-check" style="font-size:14px;"></i>':'')+'</button>' : '')+
+      '</div></div>'+
+      m.items.map(function(it){ return '<p class="food-item">• '+escapeHtml(it)+'</p>'; }).join('')+
+      '</div>';
   });
+
+  html += '<div class="section-title">Sostituzioni possibili</div><div class="card">'+
+    DIET_NOTES.map(function(n){ return '<p class="food-item" style="margin:4px 0;">'+escapeHtml(n)+'</p>'; }).join('')+'</div>';
+
   document.getElementById("view").innerHTML = html;
+}
+function setDietaDay(idx){ state.dietaDay = idx; renderView(); }
+function toggleMealDone(dayKey, mealKey){
+  var key = todayISO()+"-"+dayKey+"-"+mealKey;
+  var idx = state.mealsDone.indexOf(key);
+  if(idx===-1) state.mealsDone.push(key); else state.mealsDone.splice(idx,1);
+  saveMealsDone(); renderView();
 }
 
 // ---------- SHEET ----------
@@ -443,7 +522,7 @@ window.app = {
   setTab:setTab, shiftMonth:shiftMonth,
   toggleImpegno:toggleImpegno, openImpegnoForm:openImpegnoForm, saveImpegno:saveImpegno, deleteImpegno:deleteImpegno,
   openExpenseForm:openExpenseForm, saveExpense:saveExpense, deleteExpense:deleteExpense,
-  toggleMealDone:toggleMealDone, closeSheet:closeSheet
+  setDietaDay:setDietaDay, toggleMealDone:toggleMealDone, closeSheet:closeSheet
 };
 
 loadAll();
