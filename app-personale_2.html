@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vita">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="data:image/png;base64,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AAAACBEAAAAQIgAAACBEAAAAQIgAAACAEAEAAAAhAgAAAEIEAAAAhAgAAAAIEQAAABAiAAAAIEQAAABAiAAAAIAQAQAAACECAAAAQgQAAACECAAAAAgRAAAAECIAAAAgRAAAAECIAAAAgBABAAAAIQIAAABCBAAAAIQIAAAACBEAAAAQIgAAACBEAAAAQIgAAACAEAEAAAAhAgAAAEIEAAAAhAgAAAAIEQAAABAiAAAAIEQAAABAiAAAAIAQAQAAACECAAAAQgQAAACECAAAAAgRAAAAECIAAAAgRAAAAECIAAAAgBABAAAAIQIAAABCBAAAAIQIAAAACBEAAAAQIgAAACBEAAAAQIgAAACAEAEAAAAhAgAAAEIEAAAAhAgAAAAIEQAAABAiAAAAIEQAAABAiAAAAIAQAQAAACECAAAAQgQAAACECAAAAAgRAAAAECIAAAAgRAAAAECIAAAAgBABAAAAIQIAAABCBAAAAIQIAAAACBEAAAAQIgAAACBEAAAAQIgAAACAEAEAAAAhAgAAAEIEAAAAhAgAAAAIEQAAABAiAAAAIEQAAABAiAAAAIAQAQAAACECAAAAQgQAAACECAAAAAgRAAAAECIAAAAgRAAAAECIAAAAgBABAAAAIQIAAABCBAAAAIQIAAAACBEAAAAQIgAAACBEAAAAQIgAAACAEAEAAAAhAgAAAEIEAAAAhAgAAAAIEQAAABAiAAAAIEQAAABAiAAAAIAQAQAAACECAAAAQgQAAACECAAAAAgRAAAAECIAAAAgRAAAAECIAAAAgBABAAAAIQIAAABCBAAAAIQIAAAACBEAAAAQIgAAACBEAAAAQIgAAACAEAEAAAAhAgAAAEIEAAAAhAgAAAAIEQAAABAiAAAAIEQAAABAiAAAAIAQAQAAACECAAAAQgQAAACECAAAAAgRAAAAECIAAAAgRAAAAECIAAAAgBABAAAAIQIAAABCBAAAAIQIAAAACBEAAAAQIgAAACBEAAAAQIgAAACAEAEAAAAhAgAAAEIEAAAAhAgAAAAIEQAAABAiAAAAIEQAAABAiAAAAIAQAQAAACECAAAAQgQAAACECAAAAAgRAAAAECIAAAAgRAAAAECIAAAAgBABAAAAIQIAAABCBAAAAIQIAAAACBEAAAAQIgAAACBEAAAAQIgAAACAEAEAAAAhAgAAAEIEAAAAhAgAAAAIEQAAABAiAAAAIEQAAABAiAAAAIAQAQAAACECAAAAQgQAAACECAAAAAgRAAAAECIAAAAgRAAAAECIAAAAgBABAAAAIQIAAABCBAAAAIQIAAAACBEAAAAQIgAAACBEAAAAQIgAAACAEAEAAAAhAgAAAEIEAAAAhAgAAAAIEQAAABAiAAAAIEQAAABAiAAAAIAQAQAAACH/B/nwi4uqMGqpAAAAAElFTkSuQmCC">
+<title>Vita</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/tabler-icons.min.css">
+<style>
+  :root{
+    --accent:#007AFF;
+    --accent-dark:#0A2A5E;
+    --bg:#F2F2F7;
+    --card:#FFFFFF;
+    --text:#1C1C1E;
+    --text-secondary:#8E8E93;
+    --separator:rgba(60,60,67,0.12);
+    --success:#34C759;
+    --danger:#FF3B30;
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{
+    margin:0; padding:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overscroll-behavior-y:none;
+    height:100%;
+  }
+  #app{
+    max-width:480px; margin:0 auto; min-height:100vh;
+    display:flex; flex-direction:column;
+    padding-top:env(safe-area-inset-top);
+  }
+  #header{
+    position:sticky; top:0; z-index:10;
+    background:rgba(242,242,247,0.82);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    padding:8px 20px 10px;
+    border-bottom:0.5px solid var(--separator);
+  }
+  #header h1{
+    font-size:30px; font-weight:700; margin:6px 0 0; letter-spacing:-0.02em;
+  }
+  #view{ flex:1; padding:12px 16px 110px; }
+
+  .card{
+    background:var(--card); border-radius:16px; padding:14px 16px;
+    box-shadow:0 1px 2px rgba(0,0,0,0.04);
+  }
+  .row{ display:flex; justify-content:space-between; align-items:center; }
+  .pill{
+    font-size:12px; padding:4px 11px; border-radius:20px; font-weight:600;
+  }
+  .muted{ color:var(--text-secondary); }
+
+  button{ font-family:inherit; cursor:pointer; }
+  .btn-primary{
+    background:var(--accent); color:#fff; border:none; border-radius:14px;
+    padding:14px 20px; font-size:16px; font-weight:600; width:100%;
+    transition:transform .1s;
+  }
+  .btn-primary:active{ transform:scale(0.97); }
+  .btn-icon{
+    background:none; border:none; color:var(--text-secondary); font-size:18px; padding:6px;
+  }
+  .fab-wrap{ text-align:center; margin-top:20px; padding-bottom:4px; }
+  .fab{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--accent); color:#fff; border:none; border-radius:24px;
+    padding:13px 22px; font-size:15px; font-weight:600;
+    box-shadow:0 4px 14px rgba(0,122,255,0.35);
+    transition:transform .1s;
+  }
+  .fab:active{ transform:scale(0.96); }
+
+  input, select, textarea{
+    width:100%; background:#F2F2F7; border:none; border-radius:10px;
+    padding:12px 14px; font-size:16px; margin-bottom:10px; color:var(--text);
+    font-family:inherit; appearance:none; -webkit-appearance:none;
+  }
+  textarea{ min-height:70px; resize:vertical; }
+  select{ background-image:none; }
+  label.field-label{ font-size:12px; color:var(--text-secondary); margin:0 0 4px 2px; display:block; font-weight:600; text-transform:uppercase; letter-spacing:0.02em; }
+
+  .segmented{
+    display:flex; background:rgba(118,118,128,0.12); border-radius:10px; padding:2px; margin:6px 0 16px;
+  }
+  .segmented button{
+    flex:1; border:none; background:none; padding:8px; border-radius:8px;
+    font-size:14px; font-weight:600; color:var(--text); transition:all .15s;
+  }
+  .segmented button.active{ background:#fff; box-shadow:0 1px 3px rgba(0,0,0,0.15); }
+
+  .month-nav{ display:flex; align-items:center; justify-content:space-between; margin:4px 0 16px; }
+  .month-nav button{ background:none; border:none; color:var(--accent); font-size:22px; padding:6px 10px; }
+  .month-nav span{ font-size:17px; font-weight:600; text-transform:capitalize; }
+
+  .modal-bg{
+    position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:50;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .modal-sheet{
+    background:var(--bg); width:100%; max-width:480px; border-radius:20px 20px 0 0;
+    padding:10px 20px calc(24px + env(safe-area-inset-bottom));
+    animation:slideup .25s ease-out;
+    max-height:85vh; overflow-y:auto;
+  }
+  @keyframes slideup{ from{ transform:translateY(100%); } to{ transform:translateY(0); } }
+  .sheet-handle{ width:36px; height:5px; background:var(--separator); border-radius:3px; margin:8px auto 14px; }
+  .sheet-title{ font-size:19px; font-weight:700; margin:0 0 16px; text-align:center; }
+
+  #tabbar{
+    position:fixed; bottom:0; left:0; right:0; z-index:20;
+    max-width:480px; margin:0 auto;
+    display:flex; background:rgba(255,255,255,0.86);
+    backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border-top:0.5px solid var(--separator);
+    padding:8px 0 calc(6px + env(safe-area-inset-bottom));
+  }
+  .tabbtn{
+    flex:1; background:none; border:none; display:flex; flex-direction:column;
+    align-items:center; gap:3px; font-size:10px; font-weight:500; color:var(--text-secondary);
+    padding:4px; transition:transform .1s;
+  }
+  .tabbtn:active{ transform:scale(0.92); }
+  .tabbtn i{ font-size:24px; }
+
+  .list-item{
+    background:var(--card); border-radius:14px; padding:12px 14px; margin-bottom:8px;
+  }
+  .empty-state{ text-align:center; color:var(--text-secondary); font-size:14px; margin:48px 20px; line-height:1.5; }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div id="header"><h1 id="header-title">Calendario</h1></div>
+  <div id="view"></div>
+  <div id="modal-root"></div>
+
+  <div id="tabbar">
+    <button class="tabbtn" data-tab="calendario"><i class="ti ti-calendar"></i>Calendario</button>
+    <button class="tabbtn" data-tab="spese"><i class="ti ti-report-money"></i>Spese</button>
+    <button class="tabbtn" data-tab="dieta"><i class="ti ti-apple"></i>Dieta</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+(function(){
+
+var ACCENT = "#007AFF";
+var DEFAULT_CATEGORIES = [
+  {id:"dottore", name:"Dottore", color:"#FF3B30"},
+  {id:"veterinario", name:"Veterinario", color:"#34C759"},
+  {id:"amici", name:"Amici", color:"#FF9500"},
+  {id:"coppia", name:"Coppia", color:"#FF2D55"},
+  {id:"colloquio", name:"Colloquio", color:"#007AFF"},
+  {id:"allenamento", name:"Allenamento", color:"#30B0C7"},
+  {id:"vacanze", name:"Vacanze", color:"#AF52DE"},
+  {id:"gite", name:"Gite", color:"#8E8E93"}
+];
+var PALETTE = ["#FF3B30","#34C759","#FF9500","#FF2D55","#007AFF","#30B0C7","#AF52DE","#8E8E93","#5856D6","#FFCC00"];
+
+var state = {
+  categories: [], events: [], expenses: [], meals: [], weights: [],
+  tab: "calendario", monthOffset: 0, dietaSub: "pasti"
+};
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+async function loadAll(){
+  state.categories = await getJSON("categories", DEFAULT_CATEGORIES);
+  state.events = await getJSON("events", []);
+  state.expenses = await getJSON("expenses", []);
+  state.meals = await getJSON("meals", []);
+  state.weights = await getJSON("weights", []);
+}
+async function getJSON(key, fallback){
+  try { var raw = localStorage.getItem("vita_"+key); return raw ? JSON.parse(raw) : fallback; }
+  catch(e){ return fallback; }
+}
+async function setJSON(key, value){
+  try { localStorage.setItem("vita_"+key, JSON.stringify(value)); }
+  catch(e){ console.error("storage error", key, e); }
+}
+
+function catById(id){ return state.categories.find(function(c){return c.id===id;}) || {name:"Altro", color:"#8E8E93"}; }
+function fmtMonth(d){ return d.toLocaleDateString("it-IT", {month:"long", year:"numeric"}); }
+function fmtDate(iso){ var d = new Date(iso+"T00:00:00"); return d.toLocaleDateString("it-IT", {weekday:"short", day:"numeric", month:"short"}); }
+function euro(n){ return "€" + Number(n).toLocaleString("it-IT",{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function monthKey(offset){ var d = new Date(); d.setDate(1); d.setMonth(d.getMonth()+offset); return d; }
+function isSameMonth(iso, ref){ var d = new Date(iso+"T00:00:00"); return d.getFullYear()===ref.getFullYear() && d.getMonth()===ref.getMonth(); }
+function escapeHtml(s){ return (s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+function categorySelectOptions(selected){
+  return state.categories.map(function(c){
+    return '<option value="'+c.id+'"'+(c.id===selected?' selected':'')+'>'+c.name+'</option>';
+  }).join('') + '<option value="__new__">+ Nuova categoria...</option>';
+}
+
+// ---------- HEADER + NAV ----------
+var TITLES = {calendario:"Calendario", spese:"Spese", dieta:"Dieta"};
+function setTab(tab){
+  state.tab = tab; state.monthOffset = 0;
+  document.getElementById("header-title").textContent = TITLES[tab];
+  document.querySelectorAll(".tabbtn").forEach(function(b){ b.style.color = b.dataset.tab===tab ? ACCENT : "var(--text-secondary)"; });
+  renderView();
+}
+function renderView(){
+  if(state.tab==="calendario") renderCalendario();
+  else if(state.tab==="spese") renderSpese();
+  else renderDieta();
+}
+
+// ---------- CALENDARIO ----------
+function renderCalendario(){
+  var ref = monthKey(state.monthOffset);
+  var evts = state.events.filter(function(e){ return isSameMonth(e.date, ref); })
+    .sort(function(a,b){ return (a.date+a.time).localeCompare(b.date+b.time); });
+
+  var html = '<div class="month-nav">'+
+    '<button onclick="app.shiftMonth(-1)"><i class="ti ti-chevron-left"></i></button>'+
+    '<span>'+fmtMonth(ref)+'</span>'+
+    '<button onclick="app.shiftMonth(1)"><i class="ti ti-chevron-right"></i></button>'+
+    '</div>';
+
+  if(evts.length===0){
+    html += '<div class="empty-state"><i class="ti ti-calendar-event" style="font-size:36px;display:block;margin-bottom:8px;"></i>Nessun appuntamento questo mese.</div>';
+  } else {
+    evts.forEach(function(e){
+      var c = catById(e.categoryId);
+      html += '<div class="list-item">'+
+        '<div class="row" style="align-items:flex-start;">'+
+        '<div><p style="font-weight:600;font-size:15px;margin:0 0 3px;">'+escapeHtml(e.title)+'</p>'+
+        '<p style="font-size:13px;color:var(--text-secondary);margin:0;text-transform:capitalize;">'+fmtDate(e.date)+(e.time?' · '+e.time:'')+'</p></div>'+
+        (e.cost ? '<span style="font-weight:600;font-size:15px;">'+euro(e.cost)+'</span>' : '')+
+        '</div>'+
+        '<div class="row" style="margin-top:10px;">'+
+        '<span class="pill" style="background:'+c.color+'22;color:'+c.color+';">'+c.name+'</span>'+
+        '<button class="btn-icon" onclick="app.deleteEvent(\''+e.id+'\')"><i class="ti ti-trash"></i></button>'+
+        '</div></div>';
+    });
+  }
+  html += '<div class="fab-wrap"><button class="fab" onclick="app.openEventForm()"><i class="ti ti-plus"></i>Nuovo appuntamento</button></div>';
+  document.getElementById("view").innerHTML = html;
+}
+
+function openEventForm(){
+  var opts = categorySelectOptions();
+  openSheet("Nuovo appuntamento", [
+    '<label class="field-label">Titolo</label><input id="f-title" placeholder="Es. Dentista">',
+    '<label class="field-label">Data</label><input id="f-date" type="date">',
+    '<label class="field-label">Ora</label><input id="f-time" type="time">',
+    '<label class="field-label">Categoria</label><select id="f-cat">'+opts+'</select>',
+    '<label class="field-label">Costo (opzionale)</label><input id="f-cost" type="number" step="0.01" placeholder="0.00">',
+    '<label class="field-label">Note</label><textarea id="f-notes" placeholder="Note aggiuntive"></textarea>'
+  ], "app.saveEvent()");
+  document.getElementById("f-date").value = new Date().toISOString().slice(0,10);
+}
+
+async function saveEvent(){
+  var catId = await resolveCategory(document.getElementById("f-cat").value);
+  if(!catId) return;
+  var title = document.getElementById("f-title").value.trim();
+  var date = document.getElementById("f-date").value;
+  if(!title || !date){ alert("Inserisci almeno titolo e data."); return; }
+  state.events.push({
+    id: uid(), title: title, date: date,
+    time: document.getElementById("f-time").value,
+    categoryId: catId,
+    cost: parseFloat(document.getElementById("f-cost").value) || 0,
+    notes: document.getElementById("f-notes").value.trim()
+  });
+  await setJSON("events", state.events);
+  closeSheet(); renderCalendario();
+}
+async function deleteEvent(id){
+  state.events = state.events.filter(function(e){ return e.id!==id; });
+  await setJSON("events", state.events); renderCalendario();
+}
+
+async function resolveCategory(selectValue){
+  if(selectValue !== "__new__") return selectValue;
+  var name = prompt("Nome nuova categoria:");
+  if(!name || !name.trim()) return null;
+  var color = PALETTE[state.categories.length % PALETTE.length];
+  var id = uid();
+  state.categories.push({id:id, name:name.trim(), color:color});
+  await setJSON("categories", state.categories);
+  return id;
+}
+
+// ---------- SPESE ----------
+function renderSpese(){
+  var ref = monthKey(state.monthOffset);
+  var evtCosts = state.events.filter(function(e){ return isSameMonth(e.date, ref) && e.cost > 0; })
+    .map(function(e){ return {date:e.date, categoryId:e.categoryId, amount:e.cost, note:e.title}; });
+  var stand = state.expenses.filter(function(e){ return isSameMonth(e.date, ref); });
+  var all = evtCosts.concat(stand).sort(function(a,b){ return b.date.localeCompare(a.date); });
+
+  var total = all.reduce(function(s,e){ return s+Number(e.amount); }, 0);
+  var byCat = {};
+  all.forEach(function(e){ byCat[e.categoryId] = (byCat[e.categoryId]||0) + Number(e.amount); });
+
+  var html = '<div class="month-nav">'+
+    '<button onclick="app.shiftMonth(-1)"><i class="ti ti-chevron-left"></i></button>'+
+    '<span>'+fmtMonth(ref)+'</span>'+
+    '<button onclick="app.shiftMonth(1)"><i class="ti ti-chevron-right"></i></button>'+
+    '</div>';
+
+  html += '<div class="card" style="background:linear-gradient(135deg,'+ACCENT+',#0A2A5E);color:#fff;text-align:center;margin-bottom:16px;padding:20px;">'+
+    '<p style="font-size:12px;opacity:0.8;margin:0 0 4px;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;">Totale del mese</p>'+
+    '<p style="font-size:32px;font-weight:700;margin:0;">'+euro(total)+'</p></div>';
+
+  if(Object.keys(byCat).length > 0){
+    html += '<div class="card" style="margin-bottom:16px;"><div style="position:relative;height:210px;"><canvas id="pie-chart"></canvas></div></div>';
+  }
+
+  if(all.length===0){
+    html += '<div class="empty-state"><i class="ti ti-receipt" style="font-size:36px;display:block;margin-bottom:8px;"></i>Nessuna spesa questo mese.</div>';
+  } else {
+    all.forEach(function(e){
+      var c = catById(e.categoryId);
+      html += '<div class="list-item row">'+
+        '<div><p style="font-size:14px;margin:0;font-weight:500;">'+escapeHtml(e.note||c.name)+'</p>'+
+        '<p style="font-size:12px;color:'+c.color+';margin:2px 0 0;font-weight:600;">'+c.name+' <span class="muted" style="font-weight:400;">· '+fmtDate(e.date)+'</span></p></div>'+
+        '<span style="font-weight:600;font-size:15px;">'+euro(e.amount)+'</span></div>';
+    });
+  }
+  html += '<div class="fab-wrap"><button class="fab" onclick="app.openExpenseForm()"><i class="ti ti-plus"></i>Nuova spesa</button></div>';
+  document.getElementById("view").innerHTML = html;
+
+  if(Object.keys(byCat).length > 0){
+    var labels = Object.keys(byCat).map(function(id){ return catById(id).name; });
+    var colors = Object.keys(byCat).map(function(id){ return catById(id).color; });
+    var data = Object.values(byCat);
+    if(window.__pieChart) window.__pieChart.destroy();
+    window.__pieChart = new Chart(document.getElementById("pie-chart"), {
+      type: "pie",
+      data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderWidth: 3, borderColor: "#fff" }] },
+      options: { plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 11 } } } } }
+    });
+  }
+}
+
+function openExpenseForm(){
+  var opts = categorySelectOptions();
+  openSheet("Nuova spesa", [
+    '<label class="field-label">Descrizione</label><input id="f-note" placeholder="Es. spesa alimentari">',
+    '<label class="field-label">Data</label><input id="f-date" type="date">',
+    '<label class="field-label">Categoria</label><select id="f-cat">'+opts+'</select>',
+    '<label class="field-label">Importo</label><input id="f-amount" type="number" step="0.01" placeholder="0.00">'
+  ], "app.saveExpense()");
+  document.getElementById("f-date").value = new Date().toISOString().slice(0,10);
+}
+async function saveExpense(){
+  var catId = await resolveCategory(document.getElementById("f-cat").value);
+  if(!catId) return;
+  var amount = parseFloat(document.getElementById("f-amount").value);
+  var date = document.getElementById("f-date").value;
+  if(!amount || !date){ alert("Inserisci importo e data."); return; }
+  state.expenses.push({ id: uid(), date: date, categoryId: catId, amount: amount, note: document.getElementById("f-note").value.trim() });
+  await setJSON("expenses", state.expenses);
+  closeSheet(); renderSpese();
+}
+
+// ---------- DIETA ----------
+function renderDieta(){
+  var html = '<div class="segmented">'+
+    '<button class="'+(state.dietaSub==="pasti"?"active":"")+'" onclick="app.setDietaSub(\'pasti\')">Pasti</button>'+
+    '<button class="'+(state.dietaSub==="peso"?"active":"")+'" onclick="app.setDietaSub(\'peso\')">Peso</button>'+
+    '</div><div id="dieta-body"></div>';
+  document.getElementById("view").innerHTML = html;
+  if(state.dietaSub==="pasti") renderPasti(); else renderPeso();
+}
+
+function renderPasti(){
+  var meals = state.meals.slice().sort(function(a,b){ return (b.date+b.time).localeCompare(a.date+a.time); }).slice(0,30);
+  var html = "";
+  if(meals.length===0){
+    html += '<div class="empty-state"><i class="ti ti-tools-kitchen-2" style="font-size:36px;display:block;margin-bottom:8px;"></i>Nessun pasto registrato.</div>';
+  } else {
+    meals.forEach(function(m){
+      html += '<div class="list-item row" style="align-items:flex-start;">'+
+        '<div><p style="font-size:14px;margin:0;font-weight:600;">'+escapeHtml(m.mealType)+'</p>'+
+        '<p style="font-size:13px;color:var(--text-secondary);margin:2px 0 0;">'+escapeHtml(m.description)+'</p>'+
+        '<p style="font-size:12px;color:#C7C7CC;margin:4px 0 0;text-transform:capitalize;">'+fmtDate(m.date)+'</p></div>'+
+        '<button class="btn-icon" onclick="app.deleteMeal(\''+m.id+'\')"><i class="ti ti-trash"></i></button></div>';
+    });
+  }
+  html += '<div class="fab-wrap"><button class="fab" onclick="app.openMealForm()"><i class="ti ti-plus"></i>Aggiungi pasto</button></div>';
+  document.getElementById("dieta-body").innerHTML = html;
+}
+
+function openMealForm(){
+  var mealTypes = ["Colazione","Pranzo","Cena","Spuntino"];
+  var opts = mealTypes.map(function(t){ return '<option value="'+t+'">'+t+'</option>'; }).join('');
+  openSheet("Nuovo pasto", [
+    '<label class="field-label">Tipo pasto</label><select id="f-mealtype">'+opts+'</select>',
+    '<label class="field-label">Data</label><input id="f-date" type="date">',
+    '<label class="field-label">Descrizione</label><textarea id="f-desc" placeholder="Cosa hai mangiato"></textarea>'
+  ], "app.saveMeal()");
+  document.getElementById("f-date").value = new Date().toISOString().slice(0,10);
+}
+async function saveMeal(){
+  var date = document.getElementById("f-date").value;
+  var description = document.getElementById("f-desc").value.trim();
+  if(!date || !description){ alert("Inserisci data e descrizione."); return; }
+  state.meals.push({ id: uid(), date: date, time: new Date().toISOString().slice(11,16), mealType: document.getElementById("f-mealtype").value, description: description });
+  await setJSON("meals", state.meals);
+  closeSheet(); renderPasti();
+}
+async function deleteMeal(id){
+  state.meals = state.meals.filter(function(m){ return m.id!==id; });
+  await setJSON("meals", state.meals); renderPasti();
+}
+
+function renderPeso(){
+  var sorted = state.weights.slice().sort(function(a,b){ return a.date.localeCompare(b.date); });
+  var html = "";
+  if(sorted.length===0){
+    html += '<div class="empty-state"><i class="ti ti-scale" style="font-size:36px;display:block;margin-bottom:8px;"></i>Nessun peso registrato.</div>';
+  } else {
+    var last = sorted[sorted.length-1];
+    html += '<div class="card" style="background:linear-gradient(135deg,'+ACCENT+',#0A2A5E);color:#fff;text-align:center;margin-bottom:16px;padding:20px;">'+
+      '<p style="font-size:12px;opacity:0.8;margin:0 0 4px;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;">Ultimo peso registrato</p>'+
+      '<p style="font-size:32px;font-weight:700;margin:0;">'+last.kg+' kg</p>'+
+      '<p style="font-size:12px;opacity:0.8;margin:4px 0 0;text-transform:capitalize;">'+fmtDate(last.date)+'</p></div>';
+    html += '<div class="card" style="margin-bottom:16px;"><div style="position:relative;height:190px;"><canvas id="weight-chart"></canvas></div></div>';
+  }
+  html += '<div class="fab-wrap"><button class="fab" onclick="app.openWeightForm()"><i class="ti ti-plus"></i>Registra peso</button></div>';
+  document.getElementById("dieta-body").innerHTML = html;
+
+  if(sorted.length>0){
+    if(window.__weightChart) window.__weightChart.destroy();
+    window.__weightChart = new Chart(document.getElementById("weight-chart"), {
+      type: "line",
+      data: {
+        labels: sorted.map(function(w){ return new Date(w.date+"T00:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"}); }),
+        datasets: [{ data: sorted.map(function(w){ return w.kg; }), borderColor: ACCENT, backgroundColor: ACCENT+"20", tension: 0.35, fill: true, pointRadius: 3, pointBackgroundColor: ACCENT }]
+      },
+      options: { plugins: { legend: { display:false } }, scales: { y: { ticks: { font:{size:10} } }, x: { ticks: { font:{size:9} } } } }
+    });
+  }
+}
+function openWeightForm(){
+  openSheet("Registra peso", [
+    '<label class="field-label">Data</label><input id="f-date" type="date">',
+    '<label class="field-label">Peso (kg)</label><input id="f-kg" type="number" step="0.1" placeholder="0.0">'
+  ], "app.saveWeight()");
+  document.getElementById("f-date").value = new Date().toISOString().slice(0,10);
+}
+async function saveWeight(){
+  var date = document.getElementById("f-date").value;
+  var kg = parseFloat(document.getElementById("f-kg").value);
+  if(!date || !kg){ alert("Inserisci data e peso."); return; }
+  state.weights = state.weights.filter(function(w){ return w.date !== date; });
+  state.weights.push({ id: uid(), date: date, kg: kg });
+  await setJSON("weights", state.weights);
+  closeSheet(); renderPeso();
+}
+
+// ---------- BOTTOM SHEET ----------
+function openSheet(title, fields, saveAction){
+  var html = '<div class="modal-bg" id="modal-bg" onclick="if(event.target===this) app.closeSheet()">'+
+    '<div class="modal-sheet"><div class="sheet-handle"></div>'+
+    '<p class="sheet-title">'+title+'</p>'+
+    fields.join('')+
+    '<button class="btn-primary" onclick="'+saveAction+'">Salva</button>'+
+    '</div></div>';
+  document.getElementById("modal-root").innerHTML = html;
+}
+function closeSheet(){ document.getElementById("modal-root").innerHTML = ""; }
+
+document.querySelectorAll(".tabbtn").forEach(function(b){ b.addEventListener("click", function(){ setTab(b.dataset.tab); }); });
+
+window.app = {
+  shiftMonth: function(n){ state.monthOffset += n; renderView(); },
+  setDietaSub: function(k){ state.dietaSub = k; renderDieta(); },
+  openEventForm: openEventForm, saveEvent: saveEvent, deleteEvent: deleteEvent,
+  openExpenseForm: openExpenseForm, saveExpense: saveExpense,
+  openMealForm: openMealForm, saveMeal: saveMeal, deleteMeal: deleteMeal,
+  openWeightForm: openWeightForm, saveWeight: saveWeight,
+  closeSheet: closeSheet
+};
+
+loadAll().then(function(){ setTab("calendario"); });
+
+})();
+</script>
+</body>
+</html>
