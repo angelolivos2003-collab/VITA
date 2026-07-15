@@ -37,20 +37,32 @@
   button{ font-family:inherit; cursor:pointer; }
   .fab-wrap{ text-align:center; margin-top:18px; }
   .fab{ display:inline-flex; align-items:center; gap:8px; background:var(--base); color:#fff; border:none; border-radius:999px; padding:13px 22px; font-size:15px; font-weight:700; box-shadow:0 4px 14px rgba(76,140,74,0.3); }
+  .btn-icon{ background:none; border:none; color:var(--text-secondary); font-size:16px; padding:6px; }
+  .btn-primary{ background:var(--base); color:#fff; border:none; border-radius:14px; padding:14px 20px; font-size:16px; font-weight:700; width:100%; }
+
+  input, select, textarea{ width:100%; background:var(--tint); border:none; border-radius:10px; padding:12px 14px; font-size:16px; margin-bottom:10px; color:var(--text); font-family:inherit; appearance:none; -webkit-appearance:none; }
+  textarea{ min-height:60px; resize:vertical; }
+  label.field-label{ font-size:11px; color:var(--text-secondary); margin:0 0 4px 2px; display:block; font-weight:700; text-transform:uppercase; letter-spacing:0.02em; }
+
+  .modal-bg{ position:fixed; inset:0; background:rgba(22,40,26,0.4); z-index:50; display:flex; align-items:flex-end; justify-content:center; }
+  .modal-sheet{ background:var(--bg); width:100%; max-width:480px; border-radius:22px 22px 0 0; padding:10px 20px calc(24px + env(safe-area-inset-bottom)); animation:slideup .25s ease-out; max-height:85vh; overflow-y:auto; }
+  @keyframes slideup{ from{ transform:translateY(100%); } to{ transform:translateY(0); } }
+  .sheet-handle{ width:36px; height:5px; background:var(--pale); border-radius:3px; margin:8px auto 14px; }
+  .sheet-title{ font-size:18px; font-weight:800; margin:0 0 16px; text-align:center; }
 
   .hero-card{ background:linear-gradient(135deg,#6ea55b 0%, #a9d19b 100%); color:#fff; border-radius:22px; padding:18px; margin-bottom:16px; }
   .hero-card .month-nav button{ background:rgba(255,255,255,0.25); border:none; color:#fff; width:26px; height:26px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; }
 
   .metric-card{ background:var(--card); border-radius:16px; padding:12px 8px; text-align:center; box-shadow:var(--shadow); }
   .metric-card .ic{ width:34px; height:34px; border-radius:10px; background:var(--tint); color:var(--dark); display:flex; align-items:center; justify-content:center; margin:0 auto 6px; }
-  .metric-card p.num{ font-size:17px; font-weight:800; margin:0 0 2px; }
+  .metric-card p.num{ font-size:16px; font-weight:800; margin:0 0 2px; }
   .metric-card p.lbl{ font-size:10px; color:var(--text-secondary); margin:0; }
 
   .checkbox{ width:24px; height:24px; border-radius:50%; border:2px solid var(--soft); display:flex; align-items:center; justify-content:center; background:#fff; flex-shrink:0; }
   .checkbox.done{ background:var(--base); border-color:var(--base); color:#fff; }
 
   .list-item{ background:var(--card); border-radius:16px; padding:13px 14px; margin-bottom:8px; box-shadow:var(--shadow); }
-  .empty-state{ text-align:center; color:var(--text-secondary); font-size:14px; margin:48px 20px; line-height:1.5; }
+  .empty-state{ text-align:center; color:var(--text-secondary); font-size:14px; margin:40px 20px; line-height:1.5; }
   .dot-cat{ width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px; }
   .section-title{ font-weight:800; font-size:16px; margin:18px 0 10px; }
   .link-btn{ background:none; border:none; color:var(--dark); font-weight:700; font-size:13px; }
@@ -69,6 +81,7 @@
 <div id="app">
   <div id="header"></div>
   <div id="view"></div>
+  <div id="modal-root"></div>
 
   <div id="tabbar">
     <button class="tabbtn" data-tab="home"><i class="ti ti-home"></i>Home</button>
@@ -90,13 +103,13 @@ var CATS = [
   {name:"Shopping", color:"#d3ecc8"},
   {name:"Svago", color:"#3d6b3f"}
 ];
-var MONTHS = [
-  {label:"Febbraio 2026", data:{Casa:600, Ristorante:150, Trasporti:130, Carburante:110, Shopping:90, Svago:80}},
-  {label:"Marzo 2026", data:{Casa:610, Ristorante:170, Trasporti:140, Carburante:115, Shopping:95, Svago:120}},
-  {label:"Aprile 2026", data:{Casa:620, Ristorante:180, Trasporti:135, Carburante:120, Shopping:110, Svago:140}},
-  {label:"Maggio 2026", data:{Casa:630, Ristorante:190, Trasporti:145, Carburante:118, Shopping:105, Svago:160}},
-  {label:"Giugno 2026", data:{Casa:635, Ristorante:200, Trasporti:150, Carburante:122, Shopping:98, Svago:170}},
-  {label:"Luglio 2026", data:{Casa:640, Ristorante:205, Trasporti:150, Carburante:125, Shopping:100, Svago:190}}
+var SEED_MONTHS_AGO = [
+  {monthsAgo:5, data:{Casa:600, Ristorante:150, Trasporti:130, Carburante:110, Shopping:90, Svago:80}},
+  {monthsAgo:4, data:{Casa:610, Ristorante:170, Trasporti:140, Carburante:115, Shopping:95, Svago:120}},
+  {monthsAgo:3, data:{Casa:620, Ristorante:180, Trasporti:135, Carburante:120, Shopping:110, Svago:140}},
+  {monthsAgo:2, data:{Casa:630, Ristorante:190, Trasporti:145, Carburante:118, Shopping:105, Svago:160}},
+  {monthsAgo:1, data:{Casa:635, Ristorante:200, Trasporti:150, Carburante:122, Shopping:98, Svago:170}},
+  {monthsAgo:0, data:{Casa:640, Ristorante:205, Trasporti:150, Carburante:125, Shopping:100, Svago:190}}
 ];
 var DEFAULT_IMPEGNI = [
   {id:"dottore", name:"Dottore", note:"Visita di controllo, ore 17:30", done:false},
@@ -110,25 +123,44 @@ var MEALS = [
   {id:"cena", name:"Cena", start:19, end:22, food:"Pesce alla griglia con verdure"}
 ];
 
-var state = { tab:"home", monthIndex: MONTHS.length-1, impegni: loadImpegni() };
+var state = { tab:"home", monthOffset:0, impegni:[], expenses:[], mealsDone:[] };
 
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function todayISO(){ return new Date().toISOString().slice(0,10); }
 function euro(n){ return "€" + Math.round(n).toLocaleString("it-IT"); }
 function escapeHtml(s){ return (s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function getJSON(key, fallback){ try{ var r=localStorage.getItem(key); return r?JSON.parse(r):fallback; }catch(e){ return fallback; } }
+function setJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
 
-function loadImpegni(){
-  try {
-    var raw = localStorage.getItem("vita_impegni");
-    if(!raw) return DEFAULT_IMPEGNI.slice();
-    var saved = JSON.parse(raw);
-    return DEFAULT_IMPEGNI.map(function(d){ var s = saved.find(function(x){return x.id===d.id;}); return s ? Object.assign({},d,{done:s.done}) : d; });
-  } catch(e){ return DEFAULT_IMPEGNI.slice(); }
+function monthKey(offset){ var d=new Date(); d.setDate(1); d.setMonth(d.getMonth()+offset); return d; }
+function isSameMonth(iso, ref){ var d=new Date(iso+"T00:00:00"); return d.getFullYear()===ref.getFullYear() && d.getMonth()===ref.getMonth(); }
+function fmtMonthLabel(d){ var s=d.toLocaleDateString("it-IT",{month:"long",year:"numeric"}); return s.charAt(0).toUpperCase()+s.slice(1); }
+
+// ---------- LOAD / SEED ----------
+function loadAll(){
+  state.impegni = getJSON("vita_impegni_v2", null) || DEFAULT_IMPEGNI.map(function(i){ return Object.assign({},i); });
+  state.mealsDone = getJSON("vita_meals_done", []);
+  var expenses = getJSON("vita_expenses_v2", null);
+  if(expenses===null){
+    expenses = [];
+    SEED_MONTHS_AGO.forEach(function(m){
+      var d = new Date(); d.setDate(1); d.setMonth(d.getMonth()-m.monthsAgo);
+      var iso = d.toISOString().slice(0,10);
+      Object.keys(m.data).forEach(function(cat){
+        expenses.push({ id: uid(), date: iso, category: cat, amount: m.data[cat], note: "" });
+      });
+    });
+    setJSON("vita_expenses_v2", expenses);
+  }
+  state.expenses = expenses;
 }
-function saveImpegni(){ localStorage.setItem("vita_impegni", JSON.stringify(state.impegni)); }
+function saveImpegni(){ setJSON("vita_impegni_v2", state.impegni); }
+function saveExpenses(){ setJSON("vita_expenses_v2", state.expenses); }
+function saveMealsDone(){ setJSON("vita_meals_done", state.mealsDone); }
 
 function currentMeal(){
   var h = new Date().getHours();
   for(var i=0;i<MEALS.length;i++){ if(h>=MEALS[i].start && h<MEALS[i].end) return MEALS[i]; }
-  // fallback: nearest upcoming, else last meal of the day
   for(var i=0;i<MEALS.length;i++){ if(h<MEALS[i].start) return MEALS[i]; }
   return MEALS[MEALS.length-1];
 }
@@ -163,126 +195,217 @@ function renderView(){
   else if(state.tab==="impegni") renderImpegniDetail();
   else renderDietaDetail();
 }
+function shiftMonth(n){ state.monthOffset += n; renderView(); }
 
-// ---------- HOME ----------
-function catTotalsForMonth(idx){ return MONTHS[idx].data; }
-function totalForMonth(idx){
-  var d = MONTHS[idx].data; var t=0; Object.keys(d).forEach(function(k){ t+=d[k]; }); return t;
+// ---------- EXPENSE HELPERS ----------
+function expensesForMonth(offset){
+  var ref = monthKey(offset);
+  return state.expenses.filter(function(e){ return isSameMonth(e.date, ref); });
 }
-function topCategories(idx, n){
-  var d = MONTHS[idx].data;
-  return Object.keys(d).map(function(k){ return {name:k, amount:d[k], color:(CATS.find(function(c){return c.name===k;})||{}).color}; })
+function catTotalsForMonth(offset){
+  var list = expensesForMonth(offset);
+  var totals = {}; CATS.forEach(function(c){ totals[c.name]=0; });
+  list.forEach(function(e){ totals[e.category] = (totals[e.category]||0) + Number(e.amount); });
+  return totals;
+}
+function totalForMonth(offset){
+  var t = catTotalsForMonth(offset); var sum=0; Object.keys(t).forEach(function(k){ sum+=t[k]; }); return sum;
+}
+function topCategories(offset, n){
+  var t = catTotalsForMonth(offset);
+  return Object.keys(t).map(function(k){ return {name:k, amount:t[k], color:(CATS.find(function(c){return c.name===k;})||{}).color}; })
+    .filter(function(c){ return c.amount>0; })
     .sort(function(a,b){ return b.amount-a.amount; }).slice(0,n);
 }
 
+// ---------- HOME ----------
 function renderHome(){
-  var total = totalForMonth(state.monthIndex);
-  var top3 = topCategories(state.monthIndex, 3);
+  var total = totalForMonth(state.monthOffset);
+  var top3 = topCategories(state.monthOffset, 3);
   var doneCount = state.impegni.filter(function(i){return i.done;}).length;
   var meal = currentMeal();
+  var mealDoneToday = state.mealsDone.indexOf(todayISO()+"-"+meal.id) !== -1;
 
   var html = '<div class="hero-card">'+
     '<div class="row" style="margin-bottom:10px;"><span style="font-weight:700;font-size:14px;">Spese del mese</span>'+
     '<div class="month-nav" style="display:flex;align-items:center;gap:8px;">'+
     '<button onclick="app.shiftMonth(-1)"><i class="ti ti-chevron-left" style="font-size:14px;"></i></button>'+
-    '<span style="font-size:12px;font-weight:700;">'+MONTHS[state.monthIndex].label+'</span>'+
+    '<span style="font-size:12px;font-weight:700;">'+fmtMonthLabel(monthKey(state.monthOffset))+'</span>'+
     '<button onclick="app.shiftMonth(1)"><i class="ti ti-chevron-right" style="font-size:14px;"></i></button>'+
     '</div></div>'+
     '<div class="row" style="align-items:center;gap:16px;">'+
-    '<div style="width:88px;height:88px;position:relative;flex-shrink:0;"><canvas id="home-pie"></canvas></div>'+
+    '<div style="width:88px;height:88px;position:relative;flex-shrink:0;">'+(total>0?'<canvas id="home-pie"></canvas>':'<div style="width:100%;height:100%;border-radius:50%;border:8px solid rgba(255,255,255,0.3);"></div>')+'</div>'+
     '<div style="flex:1;">'+
     '<p style="font-size:26px;font-weight:800;margin:0 0 8px;">'+euro(total)+'</p>'+
-    top3.map(function(c){ return '<div class="row" style="font-size:12px;margin-bottom:3px;"><span><span class="dot-cat" style="background:'+(c.color==="#d3ecc8"?"#fff":c.color)+';"></span>'+c.name+'</span><span style="font-weight:700;">'+euro(c.amount)+'</span></div>'; }).join('')+
+    (top3.length===0 ? '<p style="font-size:12px;margin:0;opacity:0.85;">Nessuna spesa registrata</p>' :
+      top3.map(function(c){ return '<div class="row" style="font-size:12px;margin-bottom:3px;"><span><span class="dot-cat" style="background:'+(c.color==="#d3ecc8"?"#fff":c.color)+';"></span>'+c.name+'</span><span style="font-weight:700;">'+euro(c.amount)+'</span></div>'; }).join(''))+
     '</div></div></div>';
 
   html += '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:6px;">'+
     '<div class="metric-card"><div class="ic"><i class="ti ti-checkbox"></i></div><p class="num">'+doneCount+'/'+state.impegni.length+'</p><p class="lbl">Impegni fatti</p></div>'+
     '<div class="metric-card"><div class="ic"><i class="ti ti-clock"></i></div><p class="num">'+euro(total)+'</p><p class="lbl">Spese totali</p></div>'+
-    '<div class="metric-card"><div class="ic"><i class="ti ti-tools-kitchen-2"></i></div><p class="num" style="font-size:14px;">'+meal.name+'</p><p class="lbl">Ora</p></div>'+
+    '<div class="metric-card"><div class="ic"><i class="ti ti-tools-kitchen-2"></i></div><p class="num" style="font-size:13px;">'+meal.name+'</p><p class="lbl">Ora</p></div>'+
     '</div>';
 
   html += '<div class="section-title row" style="margin-bottom:8px;"><span>Oggi</span><button class="link-btn" onclick="app.setTab(\'impegni\')">Vedi tutto</button></div>';
-  state.impegni.forEach(function(i){
-    html += '<div class="list-item row">'+
-      '<div><p style="font-size:14px;font-weight:700;margin:0;'+(i.done?"text-decoration:line-through;color:var(--text-secondary);":"")+'">'+escapeHtml(i.name)+'</p>'+
-      '<p style="font-size:12px;color:var(--text-secondary);margin:2px 0 0;">'+escapeHtml(i.note)+'</p></div>'+
-      '<button class="checkbox'+(i.done?' done':'')+'" onclick="app.toggleImpegno(\''+i.id+'\')">'+(i.done?'<i class="ti ti-check" style="font-size:14px;"></i>':'')+'</button>'+
-      '</div>';
-  });
+  if(state.impegni.length===0){
+    html += '<div class="empty-state">Nessun impegno. Aggiungine uno dalla scheda Impegni.</div>';
+  } else {
+    state.impegni.forEach(function(i){
+      html += '<div class="list-item row">'+
+        '<div><p style="font-size:14px;font-weight:700;margin:0;'+(i.done?"text-decoration:line-through;color:var(--text-secondary);":"")+'">'+escapeHtml(i.name)+'</p>'+
+        '<p style="font-size:12px;color:var(--text-secondary);margin:2px 0 0;">'+escapeHtml(i.note)+'</p></div>'+
+        '<button class="checkbox'+(i.done?' done':'')+'" onclick="app.toggleImpegno(\''+i.id+'\')">'+(i.done?'<i class="ti ti-check" style="font-size:14px;"></i>':'')+'</button>'+
+        '</div>';
+    });
+  }
 
   html += '<div class="section-title">Cosa mangi?</div>'+
     '<div class="card" style="display:flex;align-items:center;gap:12px;">'+
     '<div class="ic" style="width:44px;height:44px;background:var(--tint);color:var(--dark);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;"><i class="ti ti-tools-kitchen-2"></i></div>'+
-    '<div><span class="pill" style="background:var(--tint);color:var(--dark);">'+meal.name+'</span>'+
-    '<p style="font-size:13px;margin:6px 0 0;color:var(--text-secondary);">'+meal.food+'</p></div></div>';
+    '<div style="flex:1;"><span class="pill" style="background:var(--tint);color:var(--dark);">'+meal.name+'</span>'+
+    '<p style="font-size:13px;margin:6px 0 0;color:var(--text-secondary);">'+meal.food+'</p></div>'+
+    '<button class="checkbox'+(mealDoneToday?' done':'')+'" onclick="app.toggleMealDone(\''+meal.id+'\')">'+(mealDoneToday?'<i class="ti ti-check" style="font-size:14px;"></i>':'')+'</button>'+
+    '</div>';
 
   document.getElementById("view").innerHTML = html;
 
-  if(window.__homePie) window.__homePie.destroy();
-  window.__homePie = new Chart(document.getElementById("home-pie"), { type:"doughnut",
-    data:{ labels:CATS.map(function(c){return c.name;}), datasets:[{ data:CATS.map(function(c){return catTotalsForMonth(state.monthIndex)[c.name];}), backgroundColor:CATS.map(function(c){return c.color;}), borderWidth:2, borderColor:"rgba(255,255,255,0.5)" }] },
-    options:{ cutout:"62%", plugins:{ legend:{ display:false } } } });
+  if(total>0){
+    if(window.__homePie) window.__homePie.destroy();
+    var totals = catTotalsForMonth(state.monthOffset);
+    window.__homePie = new Chart(document.getElementById("home-pie"), { type:"doughnut",
+      data:{ labels:CATS.map(function(c){return c.name;}), datasets:[{ data:CATS.map(function(c){return totals[c.name];}), backgroundColor:CATS.map(function(c){return c.color;}), borderWidth:2, borderColor:"rgba(255,255,255,0.5)" }] },
+      options:{ cutout:"62%", plugins:{ legend:{ display:false } } } });
+  }
 }
-async function toggleImpegno(id){
+function toggleImpegno(id){
   var i = state.impegni.find(function(x){ return x.id===id; });
   if(!i) return;
   i.done = !i.done;
   saveImpegni(); renderView();
 }
-function shiftMonth(n){
-  state.monthIndex = Math.max(0, Math.min(MONTHS.length-1, state.monthIndex+n));
-  renderView();
+function toggleMealDone(mealId){
+  var key = todayISO()+"-"+mealId;
+  var idx = state.mealsDone.indexOf(key);
+  if(idx===-1) state.mealsDone.push(key); else state.mealsDone.splice(idx,1);
+  saveMealsDone(); renderView();
 }
 
 // ---------- SPESE DETAIL ----------
 function renderSpeseDetail(){
-  var idx = state.monthIndex;
-  var data = catTotalsForMonth(idx);
-  var total = totalForMonth(idx);
+  var offset = state.monthOffset;
+  var data = catTotalsForMonth(offset);
+  var total = totalForMonth(offset);
+  var list = expensesForMonth(offset).sort(function(a,b){ return b.date.localeCompare(a.date); });
+
   var html = '<div class="row" style="margin-bottom:16px;align-items:center;">'+
     '<button onclick="app.shiftMonth(-1)" style="background:var(--tint);border:none;width:30px;height:30px;border-radius:999px;color:var(--dark);"><i class="ti ti-chevron-left"></i></button>'+
-    '<span style="font-weight:700;font-size:15px;text-transform:capitalize;">'+MONTHS[idx].label+'</span>'+
+    '<span style="font-weight:700;font-size:15px;">'+fmtMonthLabel(monthKey(offset))+'</span>'+
     '<button onclick="app.shiftMonth(1)" style="background:var(--tint);border:none;width:30px;height:30px;border-radius:999px;color:var(--dark);"><i class="ti ti-chevron-right"></i></button>'+
     '</div>';
 
   html += '<div class="card" style="text-align:center;margin-bottom:16px;">'+
-    '<div style="width:190px;height:190px;margin:0 auto 12px;position:relative;"><canvas id="spese-donut"></canvas>'+
+    '<div style="width:190px;height:190px;margin:0 auto 12px;position:relative;">'+
+    (total>0 ? '<canvas id="spese-donut"></canvas>' : '<div style="width:100%;height:100%;border-radius:50%;border:14px solid var(--tint);"></div>')+
     '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">'+
     '<span style="font-size:11px;color:var(--text-secondary);font-weight:700;">TOTALE</span>'+
     '<span style="font-size:22px;font-weight:800;">'+euro(total)+'</span></div></div></div>';
 
   CATS.forEach(function(c){
     var amount = data[c.name];
-    var pct = Math.round(amount/total*100);
+    if(amount<=0) return;
+    var pct = total>0 ? Math.round(amount/total*100) : 0;
     html += '<div class="list-item row">'+
       '<div class="row" style="gap:8px;"><span class="dot-cat" style="background:'+c.color+';width:12px;height:12px;"></span>'+
       '<span style="font-size:14px;font-weight:600;">'+c.name+'</span></div>'+
       '<div style="text-align:right;"><p style="margin:0;font-weight:700;font-size:14px;">'+euro(amount)+'</p><p style="margin:0;font-size:11px;color:var(--text-secondary);">'+pct+'%</p></div>'+
       '</div>';
   });
+
+  html += '<div class="section-title">Movimenti</div>';
+  if(list.length===0){
+    html += '<div class="empty-state">Nessuna spesa registrata questo mese.</div>';
+  } else {
+    list.forEach(function(e){
+      var c = CATS.find(function(x){return x.name===e.category;}) || {color:"#8E8E93"};
+      html += '<div class="list-item row">'+
+        '<div class="row" style="gap:8px;"><span class="dot-cat" style="background:'+c.color+';"></span>'+
+        '<div><p style="font-size:13px;margin:0;font-weight:600;">'+escapeHtml(e.note||e.category)+'</p>'+
+        '<p style="font-size:11px;color:var(--text-secondary);margin:2px 0 0;">'+e.category+' · '+new Date(e.date+"T00:00:00").toLocaleDateString("it-IT",{day:"numeric",month:"short"})+'</p></div></div>'+
+        '<div class="row" style="gap:6px;"><span style="font-weight:700;font-size:13px;">'+euro(e.amount)+'</span>'+
+        '<button class="btn-icon" onclick="app.deleteExpense(\''+e.id+'\')"><i class="ti ti-trash"></i></button></div>'+
+        '</div>';
+    });
+  }
+
+  html += '<div class="fab-wrap"><button class="fab" onclick="app.openExpenseForm()"><i class="ti ti-plus"></i>Nuova spesa</button></div>';
   document.getElementById("view").innerHTML = html;
 
-  if(window.__speseDonut) window.__speseDonut.destroy();
-  window.__speseDonut = new Chart(document.getElementById("spese-donut"), { type:"doughnut",
-    data:{ labels:CATS.map(function(c){return c.name;}), datasets:[{ data:CATS.map(function(c){return data[c.name];}), backgroundColor:CATS.map(function(c){return c.color;}), borderWidth:3, borderColor:"#fff" }] },
-    options:{ cutout:"70%", plugins:{ legend:{ display:false } } } });
+  if(total>0){
+    if(window.__speseDonut) window.__speseDonut.destroy();
+    window.__speseDonut = new Chart(document.getElementById("spese-donut"), { type:"doughnut",
+      data:{ labels:CATS.map(function(c){return c.name;}), datasets:[{ data:CATS.map(function(c){return data[c.name];}), backgroundColor:CATS.map(function(c){return c.color;}), borderWidth:3, borderColor:"#fff" }] },
+      options:{ cutout:"70%", plugins:{ legend:{ display:false } } } });
+  }
+}
+function openExpenseForm(){
+  var opts = CATS.map(function(c){ return '<option value="'+c.name+'">'+c.name+'</option>'; }).join('');
+  openSheet("Nuova spesa", [
+    '<label class="field-label">Descrizione (opzionale)</label><input id="f-note" placeholder="Es. spesa alimentari">',
+    '<label class="field-label">Data</label><input id="f-date" type="date">',
+    '<label class="field-label">Categoria</label><select id="f-cat">'+opts+'</select>',
+    '<label class="field-label">Importo</label><input id="f-amount" type="number" step="0.01" placeholder="0.00">'
+  ], "app.saveExpense()");
+  document.getElementById("f-date").value = todayISO();
+}
+function saveExpense(){
+  var amount = parseFloat(document.getElementById("f-amount").value);
+  var date = document.getElementById("f-date").value;
+  if(!amount || amount<=0 || !date){ alert("Inserisci un importo valido e una data."); return; }
+  state.expenses.push({ id: uid(), date: date, category: document.getElementById("f-cat").value, amount: amount, note: document.getElementById("f-note").value.trim() });
+  saveExpenses();
+  closeSheet(); renderView();
+}
+function deleteExpense(id){
+  state.expenses = state.expenses.filter(function(e){ return e.id!==id; });
+  saveExpenses(); renderView();
 }
 
 // ---------- IMPEGNI DETAIL ----------
 function renderImpegniDetail(){
   var html = "";
   if(state.impegni.length===0){
-    html += '<div class="empty-state"><i class="ti ti-checkbox" style="font-size:36px;display:block;margin-bottom:8px;"></i>Nessun impegno.</div>';
+    html += '<div class="empty-state"><i class="ti ti-checkbox" style="font-size:36px;display:block;margin-bottom:8px;"></i>Nessun impegno. Aggiungine uno.</div>';
   } else {
     state.impegni.forEach(function(i){
       html += '<div class="list-item row">'+
         '<div><p style="font-size:15px;font-weight:700;margin:0;'+(i.done?"text-decoration:line-through;color:var(--text-secondary);":"")+'">'+escapeHtml(i.name)+'</p>'+
         '<p style="font-size:13px;color:var(--text-secondary);margin:3px 0 0;">'+escapeHtml(i.note)+'</p></div>'+
+        '<div class="row" style="gap:8px;">'+
         '<button class="checkbox'+(i.done?' done':'')+'" onclick="app.toggleImpegno(\''+i.id+'\')">'+(i.done?'<i class="ti ti-check" style="font-size:14px;"></i>':'')+'</button>'+
-        '</div>';
+        '<button class="btn-icon" onclick="app.deleteImpegno(\''+i.id+'\')"><i class="ti ti-trash"></i></button>'+
+        '</div></div>';
     });
   }
+  html += '<div class="fab-wrap"><button class="fab" onclick="app.openImpegnoForm()"><i class="ti ti-plus"></i>Nuovo impegno</button></div>';
   document.getElementById("view").innerHTML = html;
+}
+function openImpegnoForm(){
+  openSheet("Nuovo impegno", [
+    '<label class="field-label">Titolo</label><input id="f-name" placeholder="Es. Dentista">',
+    '<label class="field-label">Nota (opzionale)</label><input id="f-note" placeholder="Es. ore 17:30">'
+  ], "app.saveImpegno()");
+}
+function saveImpegno(){
+  var name = document.getElementById("f-name").value.trim();
+  if(!name){ alert("Inserisci un titolo."); return; }
+  state.impegni.push({ id: uid(), name: name, note: document.getElementById("f-note").value.trim(), done:false });
+  saveImpegni();
+  closeSheet(); renderView();
+}
+function deleteImpegno(id){
+  state.impegni = state.impegni.filter(function(i){ return i.id!==id; });
+  saveImpegni(); renderView();
 }
 
 // ---------- DIETA DETAIL ----------
@@ -292,20 +415,38 @@ function renderDietaDetail(){
     '<p style="font-size:13px;margin:0;opacity:0.9;">In base all\'orario, ecco cosa ti consigliamo.</p></div>';
   MEALS.forEach(function(m){
     var isNow = m.id===cur.id;
+    var done = state.mealsDone.indexOf(todayISO()+"-"+m.id) !== -1;
     html += '<div class="list-item row" style="'+(isNow?"border:1.5px solid var(--base);":"")+'">'+
       '<div class="row" style="gap:10px;"><div class="ic" style="width:38px;height:38px;background:var(--tint);color:var(--dark);border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="ti ti-tools-kitchen-2"></i></div>'+
-      '<div><p style="font-size:14px;font-weight:700;margin:0;">'+m.name+' <span class="muted" style="font-weight:400;font-size:12px;">'+m.start+'-'+m.end+'</span></p>'+
+      '<div><p style="font-size:14px;font-weight:700;margin:0;'+(done?"text-decoration:line-through;color:var(--text-secondary);":"")+'">'+m.name+' <span class="muted" style="font-weight:400;font-size:12px;">'+m.start+'-'+m.end+'</span></p>'+
       '<p style="font-size:12px;color:var(--text-secondary);margin:2px 0 0;">'+m.food+'</p></div></div>'+
+      '<div class="row" style="gap:8px;">'+
       (isNow ? '<span class="pill" style="background:var(--base);color:#fff;">ORA</span>' : '')+
-      '</div>';
+      '<button class="checkbox'+(done?' done':'')+'" onclick="app.toggleMealDone(\''+m.id+'\')">'+(done?'<i class="ti ti-check" style="font-size:14px;"></i>':'')+'</button>'+
+      '</div></div>';
   });
   document.getElementById("view").innerHTML = html;
 }
 
+// ---------- SHEET ----------
+function openSheet(title, fields, saveAction){
+  var html = '<div class="modal-bg" onclick="if(event.target===this) app.closeSheet()">'+
+    '<div class="modal-sheet"><div class="sheet-handle"></div><p class="sheet-title">'+title+'</p>'+
+    fields.join('')+'<button class="btn-primary" onclick="'+saveAction+'">Salva</button></div></div>';
+  document.getElementById("modal-root").innerHTML = html;
+}
+function closeSheet(){ document.getElementById("modal-root").innerHTML = ""; }
+
 document.querySelectorAll(".tabbtn").forEach(function(b){ b.addEventListener("click", function(){ setTab(b.dataset.tab); }); });
 
-window.app = { setTab:setTab, shiftMonth:shiftMonth, toggleImpegno:toggleImpegno };
+window.app = {
+  setTab:setTab, shiftMonth:shiftMonth,
+  toggleImpegno:toggleImpegno, openImpegnoForm:openImpegnoForm, saveImpegno:saveImpegno, deleteImpegno:deleteImpegno,
+  openExpenseForm:openExpenseForm, saveExpense:saveExpense, deleteExpense:deleteExpense,
+  toggleMealDone:toggleMealDone, closeSheet:closeSheet
+};
 
+loadAll();
 renderHeader();
 setTab("home");
 
